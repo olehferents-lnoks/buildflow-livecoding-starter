@@ -50,6 +50,12 @@ class Command(BaseCommand):
             (harbor, "Fire-sprinkler hydro test", "Igor", Task.STATUS_TODO, today + timedelta(days=3)),
             (harbor, "Concrete cure check", "Mira", Task.STATUS_TODO, today + timedelta(days=5)),
             (harbor, "Final client walkthrough", "Mira", Task.STATUS_TODO, today + timedelta(days=21)),
+            (riverside, "Demolish existing structure", "Igor", Task.STATUS_DONE, today - timedelta(days=50)),
+            (harbor, "Clear and grub site", "Igor", Task.STATUS_DONE, today - timedelta(days=45)),
+            (riverside, "Install wayfinding signage", "Avi", Task.STATUS_TODO, today + timedelta(days=30)),
+            (harbor, "Landscaping and paving", "Mira", Task.STATUS_TODO, today + timedelta(days=45)),
+            (riverside, "Snag-list sign-off", "Noa", Task.STATUS_TODO, today + timedelta(days=60)),
+            (harbor, "Warranty period start", "Mira", Task.STATUS_TODO, today + timedelta(days=75)),
         ]
 
         for project, title, assignee, status, due in tasks:
