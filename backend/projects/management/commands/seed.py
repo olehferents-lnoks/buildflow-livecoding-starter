@@ -1,6 +1,7 @@
 from datetime import timedelta
 
 from django.core.management.base import BaseCommand
+from django.db import connection
 from django.utils import timezone
 
 from projects.models import Project, Task
@@ -12,6 +13,18 @@ class Command(BaseCommand):
     def handle(self, *args, **options):
         Task.objects.all().delete()
         Project.objects.all().delete()
+
+        if connection.vendor == "sqlite":
+            with connection.cursor() as cursor:
+                cursor.execute(
+                    "SELECT name FROM sqlite_master "
+                    "WHERE type='table' AND name='sqlite_sequence'"
+                )
+                if cursor.fetchone():
+                    cursor.execute(
+                        "DELETE FROM sqlite_sequence WHERE name IN (%s, %s)",
+                        [Project._meta.db_table, Task._meta.db_table],
+                    )
 
         today = timezone.localdate()
 
